@@ -1,0 +1,275 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import '@fontsource-variable/geist';
+
+@custom-variant dark (&:is(.dark *));
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@theme {
+    /* Medi Group Official Brand Colors */
+
+    /* Primary Blue: #003399 */
+    --color-corporate-950: #00133d;
+    --color-corporate-900: #001f66;
+    --color-corporate-800: #002b8a; /* deep */
+    --color-corporate-700: #003399; /* brand primary blue */
+    --color-corporate-600: #0044cc;
+    --color-corporate-500: #2255d5;
+    --color-corporate-200: #b3c6f5;
+    --color-corporate-100: #dce6fb;
+    --color-corporate-50: #f0f4ff;
+
+    /* Aliases for primary-* tokens → maps to elegant monochrome (slate/zinc) */
+    --color-primary-950: #020617;
+    --color-primary-900: #0f172a;
+    --color-primary-800: #1e293b;
+    --color-primary-700: #334155;
+    --color-primary-600: #475569;
+    --color-primary-500: #64748b;
+    --color-primary-200: #e2e8f0;
+    --color-primary-100: #f1f5f9;
+    --color-primary-50: #f8fafc;
+
+    /* Brand Red: #FE0002 */
+    --color-brand-red-700: #cc0001;
+    --color-brand-red-600: #fe0002; /* brand red */
+    --color-brand-red-500: #ff2a2b;
+    --color-brand-red-100: #ffd6d6;
+    --color-brand-red-50: #fff0f0;
+
+    /* Brand Gold: #CD9933 */
+    --color-gold-800: #88651e;
+    --color-gold-700: #a07a28;
+    --color-gold-600: #b8882e;
+    --color-gold-500: #cd9933; /* brand gold */
+    --color-gold-400: #d9ad52;
+    --color-gold-300: #e5c47a;
+    --color-gold-200: #f4e3b7;
+    --color-gold-100: #faf0d6;
+    --color-gold-50: #fdf8ed;
+
+    /* Executive Grays & Hairlines */
+    --color-border-subtle: #e2e8f0;
+    --color-surface-muted: #f8fafc;
+
+}
+
+@theme inline {
+    --font-sans:
+        'Geist Variable', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+    --font-heading: var(--font-sans);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: oklch(1 0 0);
+    --foreground: #0f172a;
+    --card: oklch(1 0 0);
+    --card-foreground: #0f172a;
+    --popover: oklch(1 0 0);
+    --popover-foreground: #0f172a;
+    --primary: #003399; /* Medi Group Primary Blue */
+    --primary-foreground: #ffffff;
+    --secondary: #f0f4ff;
+    --secondary-foreground: #003399;
+    --muted: #f8fafc;
+    --muted-foreground: #64748b;
+    --accent: #f0f4ff;
+    --accent-foreground: #003399;
+    --destructive: #fe0002; /* Medi Group Brand Red */
+    --border: #e2e8f0;
+    --input: #e2e8f0;
+    --ring: #003399;
+    --chart-1: #003399;
+    --chart-2: #2255d5;
+    --chart-3: #cd9933;
+    --chart-4: #64748b;
+    --chart-5: #001f66;
+    --radius: 0.625rem;
+    --sidebar: #ffffff;
+    --sidebar-foreground: #0f172a;
+    --sidebar-primary: #003399; /* Medi Group Primary Blue */
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #f0f4ff;
+    --sidebar-accent-foreground: #003399;
+    --sidebar-border: #e2e8f0;
+    --sidebar-ring: #003399;
+}
+
+.dark {
+    --background: #020617;
+    --foreground: #f8fafc;
+    --card: #0f172a;
+    --card-foreground: #f8fafc;
+    --popover: #0f172a;
+    --popover-foreground: #f8fafc;
+    --primary: #2255d5;
+    --primary-foreground: #ffffff;
+    --secondary: #1e293b;
+    --secondary-foreground: #f8fafc;
+    --muted: #1e293b;
+    --muted-foreground: #94a3b8;
+    --accent: #1e293b;
+    --accent-foreground: #f8fafc;
+    --destructive: #ff2a2b;
+    --border: #1e293b;
+    --input: #1e293b;
+    --ring: #2255d5;
+    --chart-1: #2255d5;
+    --chart-2: #0044cc;
+    --chart-3: #d9ad52;
+    --chart-4: #94a3b8;
+    --chart-5: #b3c6f5;
+    --sidebar: #0f172a;
+    --sidebar-foreground: #f8fafc;
+    --sidebar-primary: #2255d5;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #1e293b;
+    --sidebar-accent-foreground: #f8fafc;
+    --sidebar-border: #1e293b;
+    --sidebar-ring: #2255d5;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+    html {
+        @apply font-sans;
+    }
+    button:not(:disabled),
+    [role="button"]:not(:disabled) {
+        cursor: pointer;
+    }
+    input::-ms-reveal,
+    input::-ms-clear {
+        display: none;
+    }
+}
+/* Konten teks kaya: dipakai editor (Tiptap) dan tampilan materi (HTML yang sudah disanitasi server). */
+@layer components {
+    .rich-content {
+        font-size: 0.9375rem;
+        line-height: 1.65;
+    }
+    .rich-content > * + * {
+        margin-top: 0.75rem;
+    }
+    .rich-content h2 {
+        font-size: 1.25rem;
+        font-weight: 600;
+    }
+    .rich-content h3 {
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+    .rich-content h4 {
+        font-weight: 600;
+    }
+    .rich-content ul {
+        list-style: disc;
+        padding-left: 1.5rem;
+    }
+    .rich-content ol {
+        list-style: decimal;
+        padding-left: 1.5rem;
+    }
+    .rich-content blockquote {
+        border-left: 3px solid var(--border);
+        padding-left: 1rem;
+        color: var(--muted-foreground);
+    }
+    .rich-content code {
+        background: var(--muted);
+        border-radius: 0.25rem;
+        padding: 0.1rem 0.3rem;
+        font-size: 0.875em;
+    }
+    .rich-content pre {
+        background: var(--muted);
+        border-radius: 0.5rem;
+        padding: 0.75rem 1rem;
+        overflow-x: auto;
+    }
+    .rich-content pre code {
+        background: transparent;
+        padding: 0;
+    }
+    .rich-content a {
+        color: var(--primary);
+        text-decoration: underline;
+    }
+    .rich-content table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+    .rich-content th,
+    .rich-content td {
+        border: 1px solid var(--border);
+        padding: 0.4rem 0.6rem;
+        vertical-align: top;
+    }
+    .rich-content th {
+        background: var(--muted);
+        font-weight: 600;
+        text-align: left;
+    }
+}
+
+/* Perangkat sentuh: area sentuh minimal 44 px (doc/ops/04-mobile-standards.md). */
+@media (pointer: coarse) {
+    main [data-slot='button'],
+    main [data-slot='input'],
+    main [data-slot='select-trigger'] {
+        min-height: 2.75rem;
+    }
+
+    main [data-slot='button'][class*='size-'] {
+        min-width: 2.75rem;
+    }
+}
